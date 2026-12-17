@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.3
+
+- EditFieldLinks: the field edit tooltip no longer covers a checkbox. A checkbox with a header has the tooltip on the header only (it was also on the checkbox's own label, where it appeared over the checkbox and took the click). A checkbox with no header keeps it on the label, now shown above the label.
+
 ## 1.5.2
 
 - PageFieldEditLinks: a single select or radios field keeps its choice when the page made with "New" isn't among its options, as when the page was left unpublished. The field was left with nothing chosen, and saving would have emptied it.

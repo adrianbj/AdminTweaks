@@ -80,6 +80,13 @@
 .InputfieldCheckbox label .aos_EditField:hover {
   cursor: pointer;
 }
+/* on a checkbox's own label the tooltip sits above the label, so it doesn't cover the checkbox */
+.InputfieldCheckbox .InputfieldContent > label .aos_EditField {
+  bottom: 100%;
+}
+.InputfieldCheckbox .InputfieldContent > label .aos_EditField:after {
+  height: 7px;
+}
 .aos_hasTooltip .InputfieldRepeaterItem:hover .InputfieldContent {
   overflow: visible !important;
 }

@@ -2,6 +2,7 @@
 
 namespace AdminTweaks;
 
+use ProcessWire\Inputfield;
 use ProcessWire\InputfieldCheckbox;
 use ProcessWire\InputfieldRepeater;
 
@@ -78,8 +79,11 @@ class EditFieldLinks extends Tweak
             $inputfield->entityEncodeLabel = false;
             $inputfield->label = '<span class="title">' . $editFieldTooltip . $inputfield->label . '</span>';
 
-            // add tooltip if there's no label (checkbox)
-            if ($inputfield instanceof InputfieldCheckbox) {
+            // a checkbox with no header (its label sits beside the box) gets the tooltip on that label;
+            // one with a header has it there already, and a second on the label would cover the checkbox
+            $skipLabel = $inputfield->getSetting('skipLabel');
+            $noHeader = $skipLabel === Inputfield::skipLabelHeader || $skipLabel === Inputfield::skipLabelBlank;
+            if ($inputfield instanceof InputfieldCheckbox && $noHeader) {
                 $markup = str_replace('</label>', $editFieldTooltip . '</label>', $markup);
             }
 
